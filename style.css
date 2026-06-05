@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Variables de Estilo - Paleta Solicitada (Fondo Negro / Botón Amarillo)
+   ========================================================================== */
+:root {
+    --bg-dark: #000000;
+    --accent-yellow: #FFC107;
+    --accent-orange: #FF9800;
+    --white: #FFFFFF;
+    --card-bg: #141414;
+    --text-muted: #A0AEC0;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* Reset de Márgenes y Enfoque Móvil */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+/* Contenedor Base Estilo Aplicación Móvil */
+.linktree-container {
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Encabezado de Perfil - Centrado Milimétrico
+   ========================================================================== */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background-color: #111111;
+    border: 3px solid var(--accent-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.15);
+}
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.brand-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Grilla de Distribución Vertical */
+.links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+/* Estilo Estándar de las Barras Inferiores */
+.btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: var(--accent-yellow);
+    color: var(--bg-dark);
+    text-decoration: none;
+    padding: 18px 24px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-link i {
+    position: absolute;
+    left: 24px;
+    font-size: 1.2rem;
+}
+
+.btn-link:active {
+    transform: scale(0.97);
+    background-color: var(--accent-orange);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   Lógica de Caja Expandible Corregida (Manejo de Clicks Seguro en Móviles)
+   ========================================================================== */
+.carta-checkbox {
+    display: none;
+}
+
+.menu-expansion-wrapper {
+    width: 100%;
+    background-color: transparent;
+    border-radius: 14px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* El Botón que controla de forma segura la apertura y el cierre */
+.menu-trigger-btn {
+    width: 100%;
+    height: 58px;
+    background-color: var(--accent-yellow);
+    color: var(--bg-dark);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu-trigger-btn .txt-cerrar {
+    display: none;
+}
+
+/* Caja del Menú (Oculta al inicio, se despliega verticalmente) */
+.bar-back {
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    background-color: #0d0d0d;
+    border-radius: 0 0 14px 14px;
+    padding: 0 15px;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, padding 0.5s ease;
+}
+
+/* ESTADO ABIERTO: Cuando el cliente presiona el botón "Ver Carta" */
+.carta-checkbox:checked + .menu-expansion-wrapper .menu-trigger-btn {
+    background-color: #1a1a1a;
+    color: var(--accent-yellow);
+    border: 1px solid var(--accent-yellow);
+    border-radius: 14px 14px 0 0;
+}
+
+.carta-checkbox:checked + .menu-expansion-wrapper .menu-trigger-btn .txt-abrir {
+    display: none;
+}
+
+.carta-checkbox:checked + .menu-expansion-wrapper .menu-trigger-btn .txt-cerrar {
+    display: inline-block;
+}
+
+.carta-checkbox:checked + .menu-expansion-wrapper .bar-back {
+    max-height: 900px; /* Suficiente espacio para albergar las 3 tarjetas */
+    opacity: 1;
+    padding: 25px 15px;
+    border-left: 1px solid var(--accent-yellow);
+    border-right: 1px solid var(--accent-yellow);
+    border-bottom: 1px solid var(--accent-yellow);
+}
+
+.menu-title {
+    font-family: var(--font-heading);
+    color: var(--accent-yellow);
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   Tarjetas de Platos con Giro 3D Completo (Soporta Hover y Taps de Celular)
+   ========================================================================== */
+.menu-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.flip-card {
+    background-color: transparent;
+    height: 180px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Se activa con el puntero en PC y con un toque enfocado en celulares */
+.flip-card:hover .flip-card-inner,
+.flip-card:focus .flip-card-inner,
+.flip-card:active .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Frente de la Tarjeta */
+.flip-card-front {
+    background-color: var(--card-bg);
+    border: 1px solid #222;
+    padding: 18px;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.card-emoji {
+    font-size: 1.8rem;
+}
+
+.flip-card-front h3 {
+    font-size: 1.15rem;
+    color: var(--white);
+    font-weight: 600;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+}
+
+.btn-detail {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Reverso de la Tarjeta (Imagen Oscurecida) */
+.flip-card-back {
+    transform: rotateY(180deg);
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-bg-ceviche { background-image: url('https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=400'); }
+.card-bg-causa { background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=400'); }
+.card-bg-duo { background-image: url('https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=400'); }
+
+.flip-card-back::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.88); /* Fondo opaco profundo */
+    z-index: 1;
+}
+
+.back-overlay-content {
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.back-overlay-content h3 {
+    font-family: var(--font-heading);
+    color: var(--accent-yellow);
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.back-overlay-content p {
+    font-size: 0.8rem;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.price-tag {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    border: 1px solid var(--accent-yellow);
+    padding: 2px 10px;
+    border-radius: 15px;
+}
+
+/* ==========================================================================
+   Botón Especial Animado: Delivery Inteligente
+   ========================================================================== */
+.btn-link.btn-delivery {
+    background-color: var(--accent-yellow);
+    border: 2px solid var(--white);
+    animation: breathingPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes breathingPulse {
+    0% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2); }
+    50% { transform: scale(1.02); box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4); }
+    100% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2); }
+}
+
+/* ==========================================================================
+   Pie de Página Móvil y Frase Inspiradora
+   ========================================================================== */
+.footer-mobile {
+    margin-top: auto;
+    text-align: center;
+    padding: 10px 10px 20px 10px;
+}
+
+.motivation-phrase {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--accent-yellow);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
